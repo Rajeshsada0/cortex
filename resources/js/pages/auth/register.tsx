@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
+import { GoogleAuthButton } from '@/components/cortex/google-auth-button';
 import { Target, User, Mail, Lock, UserPlus, ArrowRight } from 'lucide-react';
 
 type Props = {
@@ -18,15 +19,15 @@ type Props = {
 export default function Register({ passwordRules }: Props) {
     return (
         <>
-            <Head title="Candidate Registration — Cortex Medical" />
+            <Head title="Candidate Registration — MedRank" />
 
             {/* Target Postgraduate Curriculum Banner */}
-            <div className="mb-6 flex items-start gap-3 rounded-2xl border border-sky-200/80 bg-gradient-to-r from-cyan-50/90 to-sky-50/80 p-3.5">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-cyan-600">
+            <div className="mb-5 flex items-start gap-3 rounded-2xl border border-teal-200/80 bg-gradient-to-r from-[#E6F8F6] to-[#F4F8FB] p-3.5">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-teal-100 text-[#0D7369]">
                     <Target className="size-5" />
                 </div>
                 <div className="space-y-0.5">
-                    <h4 className="text-xs font-bold text-slate-900">
+                    <h4 className="text-xs font-bold text-[#0B2545]">
                         Target Postgraduate Curriculum
                     </h4>
                     <p className="text-[11px] leading-relaxed text-slate-600">
@@ -34,6 +35,10 @@ export default function Register({ passwordRules }: Props) {
                         &amp; 2 CK with instant single-click pathway switching.
                     </p>
                 </div>
+            </div>
+
+            <div className="mb-4">
+                <GoogleAuthButton label="Continue with Google" />
             </div>
 
             <Form

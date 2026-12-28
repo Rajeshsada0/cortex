@@ -12,6 +12,7 @@ import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 import PasskeyVerify from '@/components/passkey-verify';
+import { GoogleAuthButton } from '@/components/cortex/google-auth-button';
 import { Mail, Lock, LogIn, ArrowRight } from 'lucide-react';
 
 type Props = {
@@ -22,7 +23,9 @@ type Props = {
 export default function Login({ status, canResetPassword }: Props) {
     return (
         <>
-            <Head title="Candidate Login — Cortex Medical" />
+            <Head title="Candidate Login — MedRank" />
+
+            <GoogleAuthButton label="Continue with Google" />
 
             <PasskeyVerify />
 

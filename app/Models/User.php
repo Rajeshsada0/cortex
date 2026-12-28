@@ -34,6 +34,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 #[Fillable([
     'name',
     'email',
+    'google_id',
     'institution',
     'medical_council_no',
     'phone',

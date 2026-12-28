@@ -17,6 +17,7 @@ use App\Http\Controllers\Web\CsqWebController;
 use App\Http\Controllers\Web\DashboardWebController;
 use App\Http\Controllers\Web\DirectoryWebController;
 use App\Http\Controllers\Web\FlashcardWebController;
+use App\Http\Controllers\Web\GoogleAuthWebController;
 use App\Http\Controllers\Web\PlayWebController;
 use App\Http\Controllers\Web\MockExamWebController;
 use App\Http\Controllers\Web\QBankWebController;
@@ -30,6 +31,10 @@ use Illuminate\Support\Facades\Route;
 
 // Welcome landing page
 Route::inertia('/', 'welcome')->name('home');
+
+// Google OAuth 2.0 ("Continue with Google")
+Route::get('/auth/google/redirect', [GoogleAuthWebController::class, 'redirect'])->name('auth.google.redirect');
+Route::get('/auth/google/callback', [GoogleAuthWebController::class, 'callback'])->name('auth.google.callback');
 
 // Public Practice Features
 Route::get('/choose', fn () => redirect('/'))->name('choose');

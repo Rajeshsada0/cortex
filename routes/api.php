@@ -16,6 +16,8 @@ Route::prefix('v1')->group(function () {
     // Authentication Routes
     Route::post('/auth/login', [AuthController::class, 'login'])->name('api.v1.auth.login');
     Route::post('/auth/register', [AuthController::class, 'register'])->name('api.v1.auth.register');
+    Route::get('/auth/google/config', [AuthController::class, 'googleConfig'])->name('api.v1.auth.google.config');
+    Route::post('/auth/google', [AuthController::class, 'googleAuth'])->name('api.v1.auth.google');
     Route::post('/auth/logout', [AuthController::class, 'logout'])->name('api.v1.auth.logout');
 
     // Exam Configurations & Pathways
