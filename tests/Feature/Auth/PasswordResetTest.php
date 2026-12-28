@@ -60,6 +60,11 @@ class PasswordResetTest extends TestCase
         Notification::fake();
 
         $user = User::factory()->create();
+        $user->tokens()->create([
+            'name' => 'android_device',
+            'token' => 'cortex_active_token_abc',
+            'last_used_at' => now(),
+        ]);
 
         $this->post(route('password.email'), ['email' => $user->email]);
 
@@ -74,6 +79,8 @@ class PasswordResetTest extends TestCase
             $response
                 ->assertSessionHasNoErrors()
                 ->assertRedirect(route('login'));
+
+            $this->assertSame(0, $user->fresh()->tokens()->count());
 
             return true;
         });

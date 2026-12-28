@@ -16,6 +16,15 @@ Route::prefix('v1')->group(function () {
     // Authentication Routes
     Route::post('/auth/login', [AuthController::class, 'login'])->name('api.v1.auth.login');
     Route::post('/auth/register', [AuthController::class, 'register'])->name('api.v1.auth.register');
+    Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword'])
+        ->middleware('throttle:5,1')
+        ->name('api.v1.auth.forgot-password');
+    Route::post('/auth/verify-reset-code', [AuthController::class, 'verifyResetCode'])
+        ->middleware('throttle:10,1')
+        ->name('api.v1.auth.verify-reset-code');
+    Route::post('/auth/reset-password', [AuthController::class, 'resetPassword'])
+        ->middleware('throttle:10,1')
+        ->name('api.v1.auth.reset-password');
     Route::get('/auth/google/config', [AuthController::class, 'googleConfig'])->name('api.v1.auth.google.config');
     Route::post('/auth/google', [AuthController::class, 'googleAuth'])->name('api.v1.auth.google');
     Route::post('/auth/logout', [AuthController::class, 'logout'])->name('api.v1.auth.logout');

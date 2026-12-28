@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\SystemSetting;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
@@ -51,6 +54,45 @@ class AppServiceProvider extends ServiceProvider
         }
 
         $this->configureDefaults();
+        $this->configureNotifications();
+    }
+
+    /**
+     * Configure branded transactional email notifications.
+     */
+    protected function configureNotifications(): void
+    {
+        ResetPassword::toMailUsing(function (object $notifiable, string $token): MailMessage {
+            $appName = 'MedRank';
+            try {
+                $appName = trim((string) SystemSetting::get('app_name', 'MedRank')) ?: 'MedRank';
+            } catch (\Throwable) {
+                // Fallback if settings table is not yet available
+            }
+
+            $email = method_exists($notifiable, 'getEmailForPasswordReset')
+                ? $notifiable->getEmailForPasswordReset()
+                : ($notifiable->email ?? '');
+
+            $resetUrl = url(route('password.reset', [
+                'token' => $token,
+                'email' => $email,
+            ], false));
+
+            $expireMinutes = (int) config('auth.passwords.'.config('auth.defaults.passwords').'.expire', 60);
+            $name = isset($notifiable->name) && trim((string) $notifiable->name) !== ''
+                ? trim((string) $notifiable->name)
+                : 'Doctor';
+
+            return (new MailMessage)
+                ->subject("Reset Your {$appName} Password")
+                ->greeting("Hello {$name},")
+                ->line("You are receiving this email because we received a password reset request for your {$appName} account.")
+                ->action('Reset Password', $resetUrl)
+                ->line("This password reset link will expire in {$expireMinutes} minutes.")
+                ->line('If you did not request a password reset, no further action is required.')
+                ->salutation("Regards,\n{$appName} Team");
+        });
     }
 
     /**

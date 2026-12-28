@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\PasswordResetCode;
 use App\Models\PersonalAccessToken;
 use App\Models\User;
+use App\Notifications\ResetPasswordCodeNotification;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -277,6 +280,226 @@ class AuthController extends Controller
                 'message' => 'Could not complete Google authentication.',
             ], 500);
         }
+    }
+
+    /**
+     * Request a 6-digit password reset code via email (for mobile/API clients)
+     */
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => 'required|email|max:255',
+        ]);
+
+        $email = strtolower(trim($validated['email']));
+        $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+
+        $genericMessage = 'If an account exists for that email address, we have sent a 6-digit password reset code.';
+
+        if (! $user) {
+            return response()->json([
+                'success' => true,
+                'message' => $genericMessage,
+                'expires_in_minutes' => PasswordResetCode::EXPIRES_IN_MINUTES,
+            ]);
+        }
+
+        // Enforce resend cooldown to prevent email flooding
+        $latest = PasswordResetCode::where('email', $email)
+            ->orderByDesc('id')
+            ->first();
+
+        if ($latest && $latest->created_at) {
+            $secondsSinceLast = $latest->created_at->diffInSeconds(now());
+            if ($secondsSinceLast < PasswordResetCode::RESEND_COOLDOWN_SECONDS) {
+                $retryAfter = (int) ceil(PasswordResetCode::RESEND_COOLDOWN_SECONDS - $secondsSinceLast);
+
+                return response()->json([
+                    'success' => false,
+                    'message' => "Please wait {$retryAfter} seconds before requesting another reset code.",
+                    'retry_after' => $retryAfter,
+                ], 429);
+            }
+        }
+
+        $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $record = null;
+
+        try {
+            $record = DB::transaction(function () use ($email, $code) {
+                PasswordResetCode::where('email', $email)
+                    ->whereNull('used_at')
+                    ->delete();
+
+                return PasswordResetCode::create([
+                    'email' => $email,
+                    'code_hash' => Hash::make($code),
+                    'attempts' => 0,
+                    'expires_at' => now()->addMinutes(PasswordResetCode::EXPIRES_IN_MINUTES),
+                    'created_at' => now(),
+                ]);
+            });
+
+            $user->notify(new ResetPasswordCodeNotification($code, PasswordResetCode::EXPIRES_IN_MINUTES));
+        } catch (\Throwable $e) {
+            if ($record) {
+                $record->delete();
+            }
+
+            Log::error('API forgot-password mail delivery failed', [
+                'email' => $email,
+                'error' => $e->getMessage(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unable to send the reset code email right now. Please try again later or contact support.',
+            ], 500);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => $genericMessage,
+            'expires_in_minutes' => PasswordResetCode::EXPIRES_IN_MINUTES,
+        ]);
+    }
+
+    /**
+     * Verify a 6-digit password reset code before allowing the user to set a new password
+     */
+    public function verifyResetCode(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => 'required|email|max:255',
+            'code' => 'required|string|size:6',
+        ]);
+
+        $email = strtolower(trim($validated['email']));
+        $code = trim($validated['code']);
+
+        $result = $this->validateResetCode($email, $code);
+        if (! $result['ok']) {
+            return response()->json([
+                'success' => false,
+                'message' => $result['message'],
+            ], 422);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Verification code accepted. You can now set a new password.',
+        ]);
+    }
+
+    /**
+     * Reset a user's password using a valid 6-digit email verification code
+     */
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => 'required|email|max:255',
+            'code' => 'required|string|size:6',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $email = strtolower(trim($validated['email']));
+        $code = trim($validated['code']);
+
+        $result = $this->validateResetCode($email, $code);
+        if (! $result['ok']) {
+            return response()->json([
+                'success' => false,
+                'message' => $result['message'],
+            ], 422);
+        }
+
+        $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+        if (! $user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid or expired verification code.',
+            ], 422);
+        }
+
+        /** @var PasswordResetCode $record */
+        $record = $result['record'];
+
+        DB::transaction(function () use ($user, $record, $email, $validated) {
+            $record->forceFill(['used_at' => now()])->save();
+
+            PasswordResetCode::where('email', $email)
+                ->where('id', '!=', $record->id)
+                ->delete();
+
+            $user->forceFill([
+                'password' => Hash::make($validated['password']),
+                'remember_token' => Str::random(60),
+            ])->save();
+
+            // Revoke all existing API tokens so compromised sessions are signed out
+            $user->tokens()->delete();
+        });
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Your password has been reset successfully. You can now sign in with your new password.',
+        ]);
+    }
+
+    /**
+     * Validate the latest unused password reset code for an email.
+     *
+     * @return array{ok: bool, message?: string, record?: PasswordResetCode}
+     */
+    private function validateResetCode(string $email, string $code): array
+    {
+        $record = PasswordResetCode::where('email', $email)
+            ->whereNull('used_at')
+            ->orderByDesc('id')
+            ->first();
+
+        if (! $record) {
+            return [
+                'ok' => false,
+                'message' => 'Invalid or expired verification code. Please request a new code.',
+            ];
+        }
+
+        if ($record->isExpired()) {
+            return [
+                'ok' => false,
+                'message' => 'This verification code has expired. Please request a new code.',
+            ];
+        }
+
+        if ($record->hasExceededAttempts()) {
+            return [
+                'ok' => false,
+                'message' => 'Too many incorrect attempts. Please request a new verification code.',
+            ];
+        }
+
+        if (! Hash::check($code, $record->code_hash)) {
+            $record->increment('attempts');
+            $remaining = max(0, PasswordResetCode::MAX_ATTEMPTS - $record->attempts);
+
+            if ($remaining === 0) {
+                return [
+                    'ok' => false,
+                    'message' => 'Too many incorrect attempts. Please request a new verification code.',
+                ];
+            }
+
+            return [
+                'ok' => false,
+                'message' => "Incorrect verification code. {$remaining} attempt" . ($remaining === 1 ? '' : 's') . ' remaining.',
+            ];
+        }
+
+        return [
+            'ok' => true,
+            'record' => $record,
+        ];
     }
 
     /**
