@@ -7,14 +7,17 @@ export default function AppLogoIcon({
     ...props
 }: ImgHTMLAttributes<HTMLImageElement>) {
     const settings = useSettings();
-    const logoSrc = settings.site_logo || '/images/cortex-logo.png';
-    const appName = alt || settings.app_name || 'Cortex Med';
+    const logoSrc =
+        settings.site_logo && !settings.site_logo.includes('medrank-logo.png') && !settings.site_logo.includes('cortex-logo.png')
+            ? settings.site_logo
+            : '/images/medrank-icon.png';
+    const appName = alt || settings.app_name || 'MedRank';
 
     return (
         <img
             src={logoSrc}
             alt={appName}
-            className={`object-contain ${className}`}
+            className={`rounded-lg object-cover ${className}`}
             {...props}
         />
     );

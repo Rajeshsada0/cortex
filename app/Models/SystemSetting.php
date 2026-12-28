@@ -22,29 +22,29 @@ class SystemSetting extends Model
      */
     public const DEFAULTS = [
         // Branding & Core
-        'app_name' => 'CORTEX MED',
+        'app_name' => 'MedRank',
         'app_version' => 'v4.2',
-        'app_tagline' => 'Candidate Readiness Portal',
-        'site_logo' => '/images/cortex-logo.png',
+        'app_tagline' => 'Medical Exam Prep & Ranking',
+        'site_logo' => '/images/medrank-logo.png',
         'site_favicon' => '/favicon.ico',
-        'footer_text' => '© 2026 Cortex Med. High-Stakes Doctor Entrance Simulation Engine.',
-        'contact_email' => 'support@cortexmed.com',
+        'footer_text' => '© 2026 MedRank. High-Stakes Doctor Entrance Simulation Engine.',
+        'contact_email' => 'support@medrank.app',
 
         // Support & Helpdesk
         'support_desk_phone' => '+1 (800) 267-8391',
-        'support_desk_email' => 'support@cortexmedical.app',
+        'support_desk_email' => 'support@medrank.app',
         'support_desk_whatsapp' => '+977 9800000000',
         'support_desk_hours' => '24/7 Clinical Advisory & Examination Platform Helpdesk',
-        'referral_bonus_text' => 'Refer a Fellow Med Student. Both get 1 month of Cortex AI Quick Calibration free when they join.',
-        'referral_promo_code' => 'DR_CORTEX',
-        'medical_disclaimer' => 'MEDICAL DISCLAIMER: Cortex Medical is an academic prep tool engineered strictly for exam preparation (USMLE, INI-CET, MECEE). Rationales, case vignettes, and mock items do NOT constitute diagnostic or treatment guidelines for real patient care.',
-        'terms_of_service' => 'By downloading, accessing, or registering on Cortex Medical, you agree to comply with and be bound by these Terms of Service. Content is curated to test foundational and clinical knowledge under standardized examination frameworks.',
+        'referral_bonus_text' => 'Refer a Fellow Med Student. Both get 1 month of MedRank AI Quick Calibration free when they join.',
+        'referral_promo_code' => 'MEDRANK',
+        'medical_disclaimer' => 'MEDICAL DISCLAIMER: MedRank is an academic prep tool engineered strictly for exam preparation (USMLE, INI-CET, MECEE). Rationales, case vignettes, and mock items do NOT constitute diagnostic or treatment guidelines for real patient care.',
+        'terms_of_service' => 'By downloading, accessing, or registering on MedRank, you agree to comply with and be bound by these Terms of Service. Content is curated to test foundational and clinical knowledge under standardized examination frameworks.',
 
         // SEO & Metadata
-        'seo_meta_title' => 'Cortex Medical — Postgraduate Doctor Entrance Preparation (MECEE-PG • INI-CET • USMLE)',
+        'seo_meta_title' => 'MedRank — Postgraduate Doctor Entrance Preparation (MECEE-PG • INI-CET • USMLE)',
         'seo_meta_description' => 'High-Stakes Postgraduate Doctor Entrance Simulation Engine. Prepare for Nepal MECEE-PG, NMCLE, India INI-CET, and USMLE with clinical vignettes, negative marking, and spaced repetition.',
-        'seo_meta_keywords' => 'MBBS, NMCLE, MECEE-PG, INI-CET, USMLE, Medical Entrance Exam, Clinical Scenario Questions, CSQ, Medical PG Preparation',
-        'seo_og_image' => '/images/cortex-logo.png',
+        'seo_meta_keywords' => 'MedRank, MBBS, NMCLE, MECEE-PG, INI-CET, USMLE, Medical Entrance Exam, Clinical Scenario Questions, CSQ, Medical PG Preparation',
+        'seo_og_image' => '/images/medrank-icon.png',
 
         // Social Media Links
         'social_facebook' => 'https://facebook.com/cortexmed',

@@ -245,7 +245,7 @@ export default function AboutMedAi() {
             <footer className="dark:border-border dark:bg-card/40 mt-auto border-t border-slate-200 bg-slate-50/60 py-8">
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
                     <div>
-                        © {new Date().getFullYear()} Cortex Medical. MedAI
+                        © {new Date().getFullYear()} MedRank. MedAI
                         Practice Engine.
                     </div>
                     <div className="flex items-center gap-6">

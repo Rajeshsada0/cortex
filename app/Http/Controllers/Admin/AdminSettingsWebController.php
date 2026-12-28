@@ -122,15 +122,15 @@ class AdminSettingsWebController extends Controller
     }
 
     /**
-     * Reset primary site logo to default Cortex Med logo.
+     * Reset primary site logo to default MedRank logo.
      */
     public function resetLogo(): RedirectResponse
     {
-        SystemSetting::set('site_logo', '/images/cortex-logo.png', 'branding');
+        SystemSetting::set('site_logo', '/images/medrank-logo.png', 'branding');
         SystemSetting::clearCache();
 
         return redirect()->route('admin.settings.index')
-            ->with('success', 'Site logo reset to official default.');
+            ->with('success', 'Site logo reset to official MedRank default.');
     }
 
     /**

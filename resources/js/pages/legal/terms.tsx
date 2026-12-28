@@ -6,7 +6,7 @@ import { useSettings } from '@/hooks/use-settings';
 
 export default function Terms() {
     const settings = useSettings();
-    const supportEmail = settings.support_desk_email || settings.contact_email || 'support@cortexmedical.app';
+    const supportEmail = settings.support_desk_email || settings.contact_email || 'support@medrank.app';
 
     return (
         <LegalPageLayout

@@ -12,7 +12,7 @@ export default function Contact() {
     const { auth } = usePage().props as any;
     const settings = useSettings();
 
-    const supportEmail = settings.support_desk_email || settings.contact_email || 'support@cortexmedical.app';
+    const supportEmail = settings.support_desk_email || settings.contact_email || 'support@medrank.app';
     const supportPhone = settings.support_desk_phone || '+1 (800) 267-8391';
     const supportWhatsApp = settings.support_desk_whatsapp || '+977 9800000000';
     const supportHours = settings.support_desk_hours || '24/7 Clinical Advisory & Technical Support';

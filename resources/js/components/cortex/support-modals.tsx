@@ -152,7 +152,7 @@ export function ContactUsModal({ open, onOpenChange, user }: ContactUsModalProps
     const [email, setEmail] = useState(user?.email || '');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const supportEmail = settings.support_desk_email || 'support@cortexmedical.app';
+    const supportEmail = settings.support_desk_email || 'support@medrank.app';
     const supportPhone = settings.support_desk_phone || '+1 (800) 267-8391';
     const supportWhatsApp = settings.support_desk_whatsapp || '+977 9800000000';
     const supportHours = settings.support_desk_hours || '24/7 Clinical Advisory & Examination Platform Helpdesk';
@@ -213,7 +213,7 @@ export function ContactUsModal({ open, onOpenChange, user }: ContactUsModalProps
                         </div>
                         <div>
                             <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
-                                Contact Cortex Support
+                                Contact MedRank Support
                             </DialogTitle>
                             <DialogDescription className="text-xs text-muted-foreground">
                                 {supportHours}
@@ -426,11 +426,11 @@ export function RateUsModal({ open, onOpenChange, user }: RateUsModalProps) {
                 });
                 onOpenChange(false);
             } else {
-                toast.success(`Thank you for rating Cortex Medical! (${rating} Stars)`);
+                toast.success(`Thank you for rating MedRank! (${rating} Stars)`);
                 onOpenChange(false);
             }
         } catch (error) {
-            toast.success(`Rating recorded! Thank you for supporting Cortex Medical.`);
+            toast.success(`Rating recorded! Thank you for supporting MedRank.`);
             onOpenChange(false);
         } finally {
             setIsSubmitting(false);
@@ -445,10 +445,10 @@ export function RateUsModal({ open, onOpenChange, user }: RateUsModalProps) {
                         <Star className="h-8 w-8 fill-current" />
                     </div>
                     <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
-                        Rate Cortex Medical
+                        Rate MedRank
                     </DialogTitle>
                     <DialogDescription className="text-xs text-muted-foreground max-w-xs mx-auto">
-                        How is your clinical entrance exam prep experience with Cortex Medical?
+                        How is your clinical entrance exam prep experience with MedRank?
                     </DialogDescription>
                 </DialogHeader>
 
@@ -525,7 +525,7 @@ export function TermsConditionsModal({ open, onOpenChange }: TermsConditionsModa
 
     const disclaimer =
         settings.medical_disclaimer ||
-        'MEDICAL DISCLAIMER: Cortex Medical is an academic prep tool engineered strictly for exam preparation (USMLE, INI-CET, MECEE). Rationales, case vignettes, and mock items do NOT constitute diagnostic or treatment guidelines for real patient care.';
+        'MEDICAL DISCLAIMER: MedRank is an academic prep tool engineered strictly for exam preparation (USMLE, INI-CET, MECEE). Rationales, case vignettes, and mock items do NOT constitute diagnostic or treatment guidelines for real patient care.';
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -563,7 +563,7 @@ export function TermsConditionsModal({ open, onOpenChange }: TermsConditionsModa
                             1. Acceptance of Terms
                         </h4>
                         <p>
-                            By accessing or registering on Cortex Medical, you agree to comply with and be bound by these Terms of Service. These terms apply to all candidate doctors, medical students, educators, and institutional subscribers.
+                            By accessing or registering on MedRank, you agree to comply with and be bound by these Terms of Service. These terms apply to all candidate doctors, medical students, educators, and institutional subscribers.
                         </p>
                     </div>
 
@@ -572,7 +572,7 @@ export function TermsConditionsModal({ open, onOpenChange }: TermsConditionsModa
                             2. Educational Licensure Simulation
                         </h4>
                         <p>
-                            Curriculum vignettes and standardized questions test foundational and clinical knowledge under standardized examination frameworks (USMLE Step 1/Step 2 CK, INI-CET, Nepal MECEE-PG). Cortex Medical does not guarantee examination scores or licensure grant.
+                            Curriculum vignettes and standardized questions test foundational and clinical knowledge under standardized examination frameworks (USMLE Step 1/Step 2 CK, INI-CET, Nepal MECEE-PG). MedRank does not guarantee examination scores or licensure grant.
                         </p>
                     </div>
 
@@ -599,7 +599,7 @@ export function TermsConditionsModal({ open, onOpenChange }: TermsConditionsModa
                             5. Platform Updates & Continuous Calibration
                         </h4>
                         <p>
-                            Cortex Medical Technologies reserves the right to periodically calibrate question items, syllabus weighting, and marking schemes to reflect active national medical council examination blueprints.
+                            MedRank Technologies reserves the right to periodically calibrate question items, syllabus weighting, and marking schemes to reflect active national medical council examination blueprints.
                         </p>
                     </div>
                 </div>
@@ -638,7 +638,7 @@ export function ShareAppModal({ open, onOpenChange }: ShareAppModalProps) {
     const shareUrl =
         typeof window !== 'undefined'
             ? `${window.location.origin}/register?ref=${promoCode}`
-            : `https://cortexmedical.app/join?ref=${promoCode}`;
+            : `https://medrank.app/join?ref=${promoCode}`;
 
     const handleCopy = () => {
         navigator.clipboard.writeText(shareUrl);
@@ -649,7 +649,7 @@ export function ShareAppModal({ open, onOpenChange }: ShareAppModalProps) {
 
     const handleSocialShare = (platform: 'whatsapp' | 'telegram' | 'twitter') => {
         const text = encodeURIComponent(
-            `Join me on Cortex Medical! Prep for USMLE, INI-CET & MECEE-PG with clinical vignettes, spaced repetition & AI readiness: ${shareUrl}`
+            `Join me on MedRank! Prep for USMLE, INI-CET & MECEE-PG with clinical vignettes, spaced repetition & AI readiness: ${shareUrl}`
         );
         let url = '';
         if (platform === 'whatsapp') url = `https://api.whatsapp.com/send?text=${text}`;
@@ -669,7 +669,7 @@ export function ShareAppModal({ open, onOpenChange }: ShareAppModalProps) {
                         </div>
                         <div>
                             <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
-                                Share Cortex Medical
+                                Share MedRank
                             </DialogTitle>
                             <DialogDescription className="text-xs text-muted-foreground">
                                 Invite colleagues & study partners to unlock candidate rewards

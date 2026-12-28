@@ -204,9 +204,9 @@ export function LegalPageLayout({
                         <div className="col-span-2 space-y-3 md:col-span-1">
                             <div className="flex items-center gap-2.5 font-bold text-foreground">
                                 <img
-                                    src={settings.site_logo || '/images/cortex-logo.png'}
+                                    src="/images/medrank-icon.png"
                                     alt={settings.app_name}
-                                    className="size-6 object-contain"
+                                    className="size-7 rounded-lg object-cover shadow-xs"
                                 />
                                 <span>{settings.app_name}</span>
                             </div>

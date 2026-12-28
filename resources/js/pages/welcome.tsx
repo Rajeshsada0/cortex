@@ -808,9 +808,9 @@ export default function Welcome() {
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 sm:flex-row sm:px-6 lg:px-8">
                     <div className="flex items-center gap-2.5 font-bold text-foreground dark:text-white">
                         <img
-                            src={settings.site_logo || '/images/cortex-logo.png'}
+                            src="/images/medrank-icon.png"
                             alt={settings.app_name}
-                            className="size-6 object-contain"
+                            className="size-7 rounded-lg object-cover shadow-xs"
                         />
                         <span>{settings.app_name.toUpperCase()} MEDICAL ENTRANCE PLATFORM</span>
                     </div>

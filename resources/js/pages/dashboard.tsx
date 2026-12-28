@@ -355,7 +355,7 @@ export default function Dashboard({
     return (
         <TooltipProvider delayDuration={150}>
             <div className="w-full space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-                <Head title="Cortex Med - Clinical Readiness & Dashboard" />
+                <Head title={`${settings.app_name} - Clinical Readiness & Dashboard`} />
 
                 {/* Clean, Modern Header Bar */}
                 <div className="rounded-2xl border border-border bg-card p-5 shadow-xs transition">
@@ -388,9 +388,9 @@ export default function Dashboard({
                             <div className="flex items-center gap-3 pt-0.5">
                                 <div className="flex size-10 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-1.5 shadow-xs dark:bg-cyan-950/40">
                                     <img
-                                        src={settings.site_logo || '/images/cortex-logo.png'}
+                                        src="/images/medrank-icon.png"
                                         alt={settings.app_name}
-                                        className="size-7 object-contain drop-shadow-xs"
+                                        className="size-7 rounded-lg object-cover drop-shadow-xs"
                                     />
                                 </div>
                                 <h1 className="text-2xl font-bold tracking-tight text-foreground">
@@ -1043,7 +1043,7 @@ export default function Dashboard({
                 {/* Minimal Footer */}
                 <footer className="border-t border-border py-4 text-center text-xs text-muted-foreground">
                     <p>
-                        © {new Date().getFullYear()} Cortex Med Actuarial Engine. Strict Medical Confidentiality Standard.
+                        © {new Date().getFullYear()} {settings.app_name} Actuarial Engine. Strict Medical Confidentiality Standard.
                     </p>
                 </footer>
             </div>

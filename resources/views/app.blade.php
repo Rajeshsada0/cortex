@@ -34,12 +34,12 @@
         </style>
 
         @php
-            $sysAppName = \App\Models\SystemSetting::get('app_name', config('app.name', 'Cortex Med'));
+            $sysAppName = \App\Models\SystemSetting::get('app_name', config('app.name', 'MedRank'));
             $sysFavicon = \App\Models\SystemSetting::get('site_favicon', '/favicon.ico');
             $sysMetaTitle = \App\Models\SystemSetting::get('seo_meta_title', $sysAppName);
             $sysMetaDesc = \App\Models\SystemSetting::get('seo_meta_description', 'High-Stakes Postgraduate Doctor Entrance Simulation Engine.');
-            $sysMetaKeywords = \App\Models\SystemSetting::get('seo_meta_keywords', 'MBBS, NMCLE, MECEE-PG, INI-CET, USMLE');
-            $sysOgImage = \App\Models\SystemSetting::get('seo_og_image', '/images/cortex-logo.png');
+            $sysMetaKeywords = \App\Models\SystemSetting::get('seo_meta_keywords', 'MedRank, MBBS, NMCLE, MECEE-PG, INI-CET, USMLE');
+            $sysOgImage = \App\Models\SystemSetting::get('seo_og_image', '/images/medrank-icon.png');
         @endphp
 
         <meta name="description" content="{{ $sysMetaDesc }}">
@@ -59,8 +59,13 @@
         <meta name="twitter:description" content="{{ $sysMetaDesc }}">
         <meta name="twitter:image" content="{{ str_starts_with($sysOgImage, 'http') ? $sysOgImage : url($sysOgImage) }}">
 
-        <link rel="icon" href="{{ $sysFavicon }}" sizes="any">
-        <link rel="apple-touch-icon" href="{{ $sysFavicon }}">
+        <!-- MedRank Favicon & App Icons -->
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+        <link rel="shortcut icon" href="{{ $sysFavicon ?: '/favicon.ico' }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <meta name="theme-color" content="#0B2545">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

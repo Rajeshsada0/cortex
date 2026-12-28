@@ -2,27 +2,57 @@ import { useSettings } from '@/hooks/use-settings';
 
 export default function AppLogo() {
     const settings = useSettings();
-    const appName = settings.app_name || 'CORTEX MED';
+    const appName = settings.app_name || 'MedRank';
+    const isDefaultMedRank =
+        !settings.site_logo ||
+        settings.site_logo.includes('medrank-logo.png') ||
+        settings.site_logo.includes('cortex-logo.png');
+
+    if (isDefaultMedRank && appName.toLowerCase().includes('medrank')) {
+        return (
+            <div className="flex items-center gap-2.5">
+                {/* Light mode: crisp official horizontal MedRank wordmark */}
+                <img
+                    src="/images/medrank-logo.png"
+                    alt={appName}
+                    className="h-7 w-auto object-contain dark:hidden"
+                />
+                {/* Dark mode: square MedRank icon + high-contrast wordmark */}
+                <div className="hidden items-center gap-2.5 dark:flex">
+                    <img
+                        src="/images/medrank-icon.png"
+                        alt={appName}
+                        className="size-8 rounded-lg object-cover shadow-xs"
+                    />
+                    <span className="text-lg font-extrabold tracking-tight leading-none">
+                        <span className="text-white">Med</span>
+                        <span className="text-[#2EC4B6]">Rank</span>
+                    </span>
+                </div>
+            </div>
+        );
+    }
+
     const version = settings.app_version || 'v4.2';
-    const tagline = settings.app_tagline || 'Candidate Readiness Portal';
-    const logoSrc = settings.site_logo || '/images/cortex-logo.png';
+    const tagline = settings.app_tagline || 'Medical Exam Prep & Ranking';
+    const logoSrc = settings.site_logo || '/images/medrank-icon.png';
 
     return (
         <>
-            <div className="flex aspect-square size-9 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-1 shadow-xs dark:bg-cyan-950/40">
+            <div className="flex aspect-square size-9 items-center justify-center overflow-hidden rounded-xl border border-teal-500/20 bg-[#0B2545] shadow-xs">
                 <img
                     src={logoSrc}
                     alt={appName}
-                    className="size-7 object-contain drop-shadow-xs"
+                    className="size-full object-cover"
                 />
             </div>
             <div className="ml-2.5 grid flex-1 text-left leading-none">
                 <div className="flex items-center gap-1.5">
-                    <span className="text-sm font-black tracking-wider text-slate-900 dark:text-white">
+                    <span className="text-sm font-black tracking-wider text-[#0B2545] dark:text-white">
                         {appName}
                     </span>
                     {version && (
-                        <span className="rounded border border-cyan-500/30 bg-cyan-50 px-1.5 py-0.5 font-mono text-[9px] font-bold text-cyan-700 dark:border-cyan-500/40 dark:bg-cyan-950/60 dark:text-cyan-400">
+                        <span className="rounded border border-teal-500/30 bg-teal-50 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#0D7369] dark:border-teal-500/40 dark:bg-teal-950/60 dark:text-teal-400">
                             {version}
                         </span>
                     )}
