@@ -143,7 +143,7 @@ class DashboardWebController extends Controller
 
         $targetDate = $user->target_exam_date;
         $daysUntilExam = $targetDate
-            ? (int) max(0, ceil(now()->floatDiffInDays($targetDate, false)))
+            ? (int) max(0, ceil(now()->startOfDay()->floatDiffInDays($targetDate->copy()->startOfDay(), false)))
             : null;
 
         $rankPrediction = $this->rankPredictor->predict($user, $readiness['readiness_score']);

@@ -38,6 +38,25 @@ Route::get('/subjects/{slug}', [GuestPracticeWebController::class, 'subjectDetai
 Route::get('/about-medai', [GuestPracticeWebController::class, 'aboutMedAi'])->name('about-medai');
 Route::match(['get', 'post'], '/practice/guest-launch', [GuestPracticeWebController::class, 'launchGuestPractice'])->name('practice.guest-launch');
 
+// Public Legal, Trust & Information Pages
+Route::inertia('/privacy-policy', 'legal/privacy-policy')->name('legal.privacy');
+Route::redirect('/privacy', '/privacy-policy');
+Route::inertia('/terms', 'legal/terms')->name('legal.terms');
+Route::redirect('/terms-and-conditions', '/terms');
+Route::redirect('/tnc', '/terms');
+Route::inertia('/medical-disclaimer', 'legal/medical-disclaimer')->name('legal.disclaimer');
+Route::redirect('/disclaimer', '/medical-disclaimer');
+Route::inertia('/refund-policy', 'legal/refund-policy')->name('legal.refund');
+Route::redirect('/refund', '/refund-policy');
+Route::inertia('/cookie-policy', 'legal/cookie-policy')->name('legal.cookies');
+Route::redirect('/cookies', '/cookie-policy');
+Route::inertia('/contact', 'legal/contact')->name('legal.contact');
+Route::redirect('/contact-us', '/contact');
+Route::inertia('/about', 'legal/about')->name('legal.about');
+Route::redirect('/about-us', '/about');
+Route::inertia('/faq', 'legal/faq')->name('legal.faq');
+Route::redirect('/help', '/faq');
+
 // Medical Flashcards Learning Hub & Spaced Review Deck
 Route::get('/flashcards', FlashcardWebController::class)->name('flashcards.index');
 Route::get('/flashcards/decks', [FlashcardWebController::class, 'getDecks'])->name('flashcards.decks');

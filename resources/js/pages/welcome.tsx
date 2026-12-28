@@ -815,7 +815,7 @@ export default function Welcome() {
                         <span>{settings.app_name.toUpperCase()} MEDICAL ENTRANCE PLATFORM</span>
                     </div>
 
-                    <div className="flex flex-wrap justify-center gap-6">
+                    <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
                         <Link
                             href="/qbank/runner"
                             className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
@@ -829,16 +829,52 @@ export default function Welcome() {
                             19 Subjects
                         </Link>
                         <Link
-                            href="/mock-exam"
+                            href="/about"
                             className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
                         >
-                            Grand Mocks
+                            About
                         </Link>
                         <Link
-                            href="/spaced-repetition"
+                            href="/faq"
                             className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
                         >
-                            Spaced Repetition
+                            FAQ
+                        </Link>
+                        <Link
+                            href="/contact"
+                            className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+                        >
+                            Contact
+                        </Link>
+                        <Link
+                            href="/privacy-policy"
+                            className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+                        >
+                            Privacy Policy
+                        </Link>
+                        <Link
+                            href="/terms"
+                            className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+                        >
+                            Terms &amp; Conditions
+                        </Link>
+                        <Link
+                            href="/medical-disclaimer"
+                            className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+                        >
+                            Disclaimer
+                        </Link>
+                        <Link
+                            href="/refund-policy"
+                            className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+                        >
+                            Refund Policy
+                        </Link>
+                        <Link
+                            href="/cookie-policy"
+                            className="transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+                        >
+                            Cookies
                         </Link>
                     </div>
 

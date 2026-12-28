@@ -35,6 +35,9 @@ class UserController extends Controller
                 'active_pathway' => $user?->active_pathway ?? 'INI_CET',
                 'pathway_label' => $user?->pathway_label,
                 'target_exam_date' => $user?->target_exam_date?->toDateString(),
+                'days_until_exam' => $user?->target_exam_date
+                    ? (int) max(0, ceil(now()->startOfDay()->floatDiffInDays($user->target_exam_date->copy()->startOfDay(), false)))
+                    : null,
                 'daily_study_hours' => $user?->daily_study_hours ?? 6,
                 'daily_mcq_target' => $user?->daily_mcq_target ?? 100,
                 'ai_credits' => $user?->ai_credits ?? 50,
@@ -149,6 +152,9 @@ class UserController extends Controller
                 'active_pathway' => $user->active_pathway,
                 'pathway_label' => $user->pathway_label,
                 'target_exam_date' => $user->target_exam_date?->toDateString(),
+                'days_until_exam' => $user->target_exam_date
+                    ? (int) max(0, ceil(now()->startOfDay()->floatDiffInDays($user->target_exam_date->copy()->startOfDay(), false)))
+                    : null,
                 'daily_study_hours' => $user->daily_study_hours,
                 'daily_mcq_target' => $user->daily_mcq_target,
                 'ai_credits' => $user->ai_credits,
