@@ -9,7 +9,6 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
-import { GoogleAuthButton } from '@/components/cortex/google-auth-button';
 import { Target, User, Mail, Lock, UserPlus, ArrowRight } from 'lucide-react';
 
 type Props = {
@@ -35,10 +34,6 @@ export default function Register({ passwordRules }: Props) {
                         &amp; 2 CK with instant single-click pathway switching.
                     </p>
                 </div>
-            </div>
-
-            <div className="mb-4">
-                <GoogleAuthButton label="Continue with Google" />
             </div>
 
             <Form

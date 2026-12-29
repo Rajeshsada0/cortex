@@ -25,8 +25,6 @@ Route::prefix('v1')->group(function () {
     Route::post('/auth/reset-password', [AuthController::class, 'resetPassword'])
         ->middleware('throttle:10,1')
         ->name('api.v1.auth.reset-password');
-    Route::get('/auth/google/config', [AuthController::class, 'googleConfig'])->name('api.v1.auth.google.config');
-    Route::post('/auth/google', [AuthController::class, 'googleAuth'])->name('api.v1.auth.google');
     Route::post('/auth/logout', [AuthController::class, 'logout'])->name('api.v1.auth.logout');
 
     // Exam Configurations & Pathways
